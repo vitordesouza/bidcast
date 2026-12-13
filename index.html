@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/src/styles/tokens.css">
   <link rel="stylesheet" href="/src/styles/site.css">
   <script type="module" src="/src/cover-reveal.js"></script>
+  <script type="module" src="/src/steps-track.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -47,7 +48,6 @@
         <figcaption>
           <div>
             <strong>Sounds of Lisbon</strong>
-            <span class="label">Sample cover</span>
           </div>
           <p id="hint">As funding grows, the cover turns to colour.</p>
         </figcaption>
@@ -62,16 +62,19 @@
       <div class="visually-hidden" role="status"></div>
     </section>
 
-    <ol class="steps" aria-label="How it works">
+    <ol class="track" aria-label="How it works">
       <li>
+        <span class="track-label">0% funded</span>
         <h2>Pitch</h2>
         <p>A creator shares an idea and sets a goal.</p>
       </li>
       <li>
+        <span class="track-label">Funding</span>
         <h2>Back</h2>
         <p>The community helps fund the work.</p>
       </li>
       <li>
+        <span class="track-label">100% funded</span>
         <h2>Greenlight</h2>
         <p>Hit the goal and production begins.</p>
       </li>

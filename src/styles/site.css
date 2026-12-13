@@ -54,8 +54,7 @@ ol {
   margin: 0;
 }
 
-.label,
-.steps h2::before {
+.label {
   font: 500 0.875rem/1.3 var(--bc-font-mono), monospace;
   text-transform: uppercase;
   letter-spacing: 0.015em;
@@ -263,8 +262,7 @@ figcaption strong {
 }
 
 figcaption .label,
-figcaption p,
-.steps h2::before {
+figcaption p {
   color: var(--bc-muted);
 }
 
@@ -302,32 +300,132 @@ figcaption p {
    How it works
    ========================================================================== */
 
-.steps {
+/* --------------------------------------------------------------------------
+   Funding track
+   The fill runs from 0% to 100% funded and lights each step as it passes.
+   Without JS (or with reduced motion) the track renders already complete;
+   steps-track.js adds .pending, then .run when the track scrolls into view.
+   -------------------------------------------------------------------------- */
+
+.track {
+  --node: 24px;
+  --track-gap: var(--bc-layout-gutter);
+  --fill-time: 600ms;
+
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--bc-layout-gutter);
+  gap: var(--track-gap);
   padding: 48px 0 80px;
   border-top: 1px solid;
   list-style: none;
-  counter-reset: step;
 }
 
-.steps li {
-  counter-increment: step;
+.track li {
+  position: relative;
+  padding-top: calc(var(--node) + 24px);
 }
 
-.steps h2 {
-  display: flex;
-  align-items: center;
-  gap: 24px;
+/* Segment from this step's node to the next one's; the last runs on to the
+   edge, so the track spans the full width. */
+.track li::before {
+  content: "";
+  position: absolute;
+  top: calc((var(--node) - var(--bc-height-track)) / 2);
+  left: calc(var(--node) / 2);
+  width: calc(100% + var(--track-gap));
+  height: var(--bc-height-track);
+  background:
+    linear-gradient(var(--bc-signal), var(--bc-signal)) 0 0 / 100% 100% no-repeat,
+    var(--bc-rule);
+}
+
+.track li:last-child::before {
+  width: calc(100% - var(--node) / 2);
+}
+
+/* Node */
+.track li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--node);
+  height: var(--node);
+  box-sizing: border-box;
+  background: var(--bc-signal);
+  border: 3px solid var(--bc-ink);
+  border-radius: 50%;
+}
+
+.track-label {
+  display: block;
+  margin-bottom: 8px;
+  font: 500 0.875rem/1.3 var(--bc-font-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  color: var(--bc-muted);
+}
+
+.track h2 {
   margin-bottom: 12px;
   font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: -0.022em;
 }
 
-.steps h2::before {
-  content: counter(step, decimal-leading-zero);
+.track-stamp {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin-top: 20px;
+}
+
+/* Waiting to play: empty segments, unlit nodes (except the first) */
+.track.pending li::before {
+  background-size: 0% 100%, auto;
+}
+
+.track.pending li:not(:first-child)::after {
+  background: var(--bc-paper);
+  border-color: var(--bc-rule);
+}
+
+.track.pending .track-stamp {
+  opacity: 0;
+  transform: scale(1.08);
+}
+
+/* Playing: each segment fills, then the next node lights */
+.track.run li::before {
+  transition: background-size var(--fill-time) ease-in-out;
+}
+
+.track.run li:nth-child(2)::before {
+  transition-delay: var(--fill-time);
+}
+
+.track.run li:nth-child(3)::before {
+  transition-delay: calc(var(--fill-time) * 2);
+}
+
+.track.run li::after {
+  transition:
+    background-color var(--bc-duration-quick),
+    border-color var(--bc-duration-quick);
+}
+
+.track.run li:nth-child(2)::after {
+  transition-delay: var(--fill-time);
+}
+
+.track.run li:nth-child(3)::after {
+  transition-delay: calc(var(--fill-time) * 2);
+}
+
+.track.run .track-stamp {
+  transition:
+    opacity 0.15s calc(var(--fill-time) * 2 + 0.1s),
+    transform 0.15s calc(var(--fill-time) * 2 + 0.1s);
 }
 
 /* ==========================================================================
@@ -401,14 +499,39 @@ figcaption p {
     width: 100%;
   }
 
-  .steps {
+  /* Stacked: the track runs down the left edge */
+  .track {
+    --track-gap: 40px;
+
     grid-template-columns: 1fr;
-    gap: 31px;
     padding-block: 32px 48px;
   }
 
-  .steps h2 {
+  .track li {
+    padding: 0 0 0 calc(var(--node) + 20px);
+  }
+
+  .track li::before {
+    top: calc(var(--node) / 2);
+    left: calc((var(--node) - var(--bc-height-track)) / 2);
+    width: var(--bc-height-track);
+    height: calc(100% + var(--track-gap));
+  }
+
+  .track.pending li::before {
+    background-size: 100% 0%, auto;
+  }
+
+  .track li:last-child::before {
+    content: none;
+  }
+
+  .track h2 {
     font-size: 1.3125rem;
+  }
+
+  .track-stamp {
+    width: 130px;
   }
 }
 
