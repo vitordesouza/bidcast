@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Bidcast — Coming soon</title>
+  <meta name="description" content="Back the videos, podcasts and streams you wish existed. Bidcast is in development. Try the interactive cover for Sounds of Lisbon.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bidcast — Make it happen.">
+  <meta property="og:description" content="A new way for audiences to bring creative projects to life. Coming soon.">
+  <link rel="icon" href="/assets/symbol.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/site.css">
+  <script type="module" src="/src/cover-reveal.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <img src="/assets/bidcast.svg" alt="Bidcast" width="180" height="70">
+    <span class="label">Coming soon</span>
+  </header>
+
+  <main>
+    <section class="intro" aria-label="Bidcast preview">
+      <div class="message">
+        <h1>Make it<br><span>happen.</span></h1>
+        <p>Back the videos, podcasts and streams you wish existed.</p>
+      </div>
+
+      <figure>
+        <div class="cover" style="--split: 68%">
+          <img src="/assets/colour.webp" width="1272" height="738" alt="A musician in headphones recording a tram in Lisbon">
+          <img class="print" src="/assets/print.webp" width="1272" height="738" alt="">
+          <img class="stamp" src="/assets/greenlit.svg" alt="">
+
+          <!-- Controls are hidden until cover-reveal.js enhances them. -->
+          <div class="divider" hidden>
+            <span>
+              <!-- Lucide "move-horizontal" -->
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 8-4 4 4 4M2 12h20m-4-4 4 4-4 4"/></svg>
+            </span>
+          </div>
+          <input type="range" min="0" max="100" value="68" aria-label="Sample cover in colour" aria-describedby="hint" hidden>
+        </div>
+
+        <figcaption>
+          <div>
+            <strong>Sounds of Lisbon</strong>
+            <span class="label">Sample cover</span>
+          </div>
+          <p id="hint">As funding grows, the cover turns to colour.</p>
+        </figcaption>
+      </figure>
+
+      <button class="reveal-button" type="button" hidden>
+        <span>Try the reveal</span>
+        <!-- Lucide "arrow-right" -->
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+      </button>
+
+      <div class="visually-hidden" role="status"></div>
+    </section>
+
+    <ol class="steps" aria-label="How it works">
+      <li>
+        <h2>Pitch</h2>
+        <p>A creator shares an idea and sets a goal.</p>
+      </li>
+      <li>
+        <h2>Back</h2>
+        <p>The community helps fund the work.</p>
+      </li>
+      <li>
+        <h2>Greenlight</h2>
+        <p>Hit the goal and production begins.</p>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>

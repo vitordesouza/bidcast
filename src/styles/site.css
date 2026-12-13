@@ -1,0 +1,450 @@
+/* ==========================================================================
+   Fonts (self-hosted, latin subset)
+   ========================================================================== */
+
+@font-face {
+  font-family: Archivo;
+  src: url(/fonts/archivo-latin.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Geist;
+  src: url(/fonts/geist-latin.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url(/fonts/geist-mono-latin.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  width: min(var(--bc-layout-content), 100% - 2 * clamp(20px, 4.45vw, 64px));
+  margin: auto;
+  background: var(--bc-paper);
+  color: var(--bc-ink);
+  font: 450 1.125rem/1.3 var(--bc-font-body), sans-serif;
+  letter-spacing: -0.022em;
+}
+
+h1,
+h2,
+p,
+figure,
+ol {
+  margin: 0;
+}
+
+.label,
+.steps h2::before {
+  font: 500 0.875rem/1.3 var(--bc-font-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bc-height-nav);
+  border-bottom: 1px solid;
+}
+
+.site-header img {
+  margin-left: -13px; /* optical alignment with the wordmark's padding */
+}
+
+.site-header .label {
+  padding: 8px 20px;
+  background: var(--bc-signal);
+  border-radius: var(--bc-radius-tag);
+  font-weight: 650;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.intro {
+  display: grid;
+  grid-template-columns: 41% 54.27%;
+  justify-content: space-between;
+  align-content: center;
+  align-items: start;
+  gap: clamp(28px, 3.2vw, 48px) 0;
+  min-height: min(69svh, 810px);
+  padding-block: clamp(48px, 6.1vw, 96px);
+}
+
+.message {
+  align-self: end;
+}
+
+h1 {
+  margin-left: -0.05em;
+  font: 900 min(9.3vw, 8.44rem)/0.96 var(--bc-font-display), sans-serif;
+  letter-spacing: -0.037em;
+  word-spacing: 0.06em;
+}
+
+h1 span {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Hand-drawn underline behind "happen." */
+h1 span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.13em;
+  z-index: -1;
+  height: 0.33em;
+  background: url(/assets/underline.svg) center / 100% 100% no-repeat;
+}
+
+.message p {
+  max-width: 35ch;
+  margin-top: clamp(2.5rem, 4.3vw, 4rem);
+  font-size: clamp(1.25rem, 1.76vw, 1.5625rem);
+  line-height: 1.26;
+}
+
+/* ==========================================================================
+   Cover reveal
+   The full-colour image sits underneath; the print version is layered on
+   top and clipped from the left edge to --split.
+   ========================================================================== */
+
+figure {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-width: 0;
+  align-self: center;
+}
+
+.cover {
+  --handle: 50px;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--bc-rule);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cover .print,
+.cover .stamp,
+.cover input {
+  position: absolute;
+  inset: 0;
+}
+
+.cover .print {
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.cover .stamp {
+  inset: auto auto 6% 4%;
+  width: 40%;
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.divider {
+  position: absolute;
+  inset: 0 auto 0 var(--split);
+  width: 3px;
+  background: var(--bc-signal);
+  transform: translateX(-50%);
+}
+
+.divider span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--handle);
+  height: var(--handle);
+  background: var(--bc-signal);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* The range input covers the whole image, invisible, so the entire cover is
+   draggable and keyboard-accessible without a custom widget. */
+.cover input {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.cover input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+}
+
+.cover input::-moz-range-thumb {
+  width: 1px;
+  border: 0;
+}
+
+.cover:has(:focus-visible),
+.reveal-button:focus-visible {
+  outline: 3px solid var(--bc-ink);
+  outline-offset: 6px;
+}
+
+.cover.complete .stamp {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cover.complete .divider {
+  opacity: 0;
+}
+
+figcaption div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+figcaption strong {
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+figcaption .label,
+figcaption p,
+.steps h2::before {
+  color: var(--bc-muted);
+}
+
+figcaption p {
+  margin-top: 10px;
+  font-size: 1.0625rem;
+}
+
+.reveal-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 222px;
+  max-width: 100%;
+  min-height: var(--bc-height-primary);
+  border: 0;
+  border-radius: var(--bc-radius-button);
+  background: var(--bc-ink);
+  color: var(--bc-paper);
+  font: 600 1.125rem/1.2 var(--bc-font-body), sans-serif;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+
+.reveal-button:hover {
+  background: var(--bc-ink-hover);
+}
+
+.reveal-button.reset svg {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   How it works
+   ========================================================================== */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--bc-layout-gutter);
+  padding: 48px 0 80px;
+  border-top: 1px solid;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+}
+
+.steps h2 {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 12px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+}
+
+.steps h2::before {
+  content: counter(step, decimal-leading-zero);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (min-width: 881px) and (max-width: 1100px) {
+  .intro {
+    min-height: 0;
+  }
+
+  h1 {
+    font-size: 9vw;
+  }
+
+  .message p {
+    max-width: 31ch;
+  }
+}
+
+@media (max-width: 880px) {
+  body {
+    width: min(100% - 40px, 600px);
+    font-size: 1rem;
+  }
+
+  .site-header {
+    height: var(--bc-height-nav-mobile);
+  }
+
+  .site-header img {
+    width: 135px;
+    height: auto;
+    margin-left: -10px;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    min-height: 0;
+    padding-block: 34px 44px;
+  }
+
+  figure {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  h1 {
+    font-size: min(20.3vw, 7.625rem);
+  }
+
+  .message p {
+    margin-top: 2.375rem;
+    font-size: clamp(1.125rem, 4.6vw, 1.4rem);
+  }
+
+  .cover {
+    --handle: 42px;
+  }
+
+  figcaption .label {
+    font-size: 0.75rem;
+  }
+
+  figcaption p {
+    font-size: 0.9375rem;
+  }
+
+  .reveal-button {
+    width: 100%;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 31px;
+    padding-block: 32px 48px;
+  }
+
+  .steps h2 {
+    font-size: 1.3125rem;
+  }
+}
+
+@media (max-width: 365px) {
+  .site-header .label {
+    padding: 8px 12px;
+    font-size: 0.75rem;
+  }
+
+  .cover {
+    --handle: 36px;
+  }
+
+  figcaption strong {
+    font-size: 1.125rem;
+  }
+}
+
+/* ==========================================================================
+   Motion (only when the user hasn't asked to reduce it)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover.playing .print {
+    transition: clip-path var(--bc-duration-reveal) ease-out;
+  }
+
+  .cover.playing .divider {
+    transition:
+      left var(--bc-duration-reveal) ease-out,
+      opacity 0.12s 0.36s;
+  }
+
+  .cover.playing.complete .stamp {
+    transition:
+      opacity 0.15s 0.42s,
+      transform 0.15s 0.42s;
+  }
+}

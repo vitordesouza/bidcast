@@ -1,0 +1,57 @@
+/* Design tokens: the single source of truth for colour, type, spacing and layout. */
+
+:root {
+  --bc-paper: #F6F5F0;
+  --bc-ink: #191A17;
+  --bc-signal: #C2FA45;
+  --bc-muted: #5B5D54;
+  --bc-rule: #C7C7BD;
+  --bc-control: #83847B;
+  --bc-error: #AD3326;
+  --bc-signal-hover: #ADE330;
+  --bc-ink-hover: #353730;
+  --bc-disabled: #E6E6DE;
+  --bc-font-display: "Archivo";
+  --bc-font-body: "Geist";
+  --bc-font-mono: "Geist Mono";
+  --bc-size-hero: 135px;
+  --bc-size-display: 80px;
+  --bc-size-section: 60px;
+  --bc-size-heading: 42px;
+  --bc-size-title: 28px;
+  --bc-size-lead: 22px;
+  --bc-size-body: 18px;
+  --bc-size-action: 17px;
+  --bc-size-small: 16px;
+  --bc-size-label: 14px;
+  --bc-space-1: 4px;
+  --bc-space-2: 8px;
+  --bc-space-3: 12px;
+  --bc-space-4: 16px;
+  --bc-space-5: 20px;
+  --bc-space-6: 24px;
+  --bc-space-8: 32px;
+  --bc-space-10: 40px;
+  --bc-space-12: 48px;
+  --bc-space-16: 64px;
+  --bc-space-20: 80px;
+  --bc-space-24: 96px;
+  --bc-radius-tag: 3px;
+  --bc-radius-input: 6px;
+  --bc-radius-button: 7px;
+  --bc-layout-content: 1312px;
+  --bc-layout-gutter: 20px;
+  --bc-layout-edge: 64px;
+  --bc-layout-mobile: 20px;
+  --bc-layout-tablet: 32px;
+  --bc-layout-compact: 680px;
+  --bc-layout-wide: 1080px;
+  --bc-height-compact: 44px;
+  --bc-height-action: 52px;
+  --bc-height-primary: 56px;
+  --bc-height-nav: 88px;
+  --bc-height-nav-mobile: 68px;
+  --bc-height-track: 7px;
+  --bc-duration-quick: 140ms;
+  --bc-duration-reveal: 480ms;
+}
